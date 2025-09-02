@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Prototype Pattern Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    button { margin: 5px; padding: 10px; cursor: pointer; }
+    #output { margin-top: 20px; padding: 15px; border: 1px solid #ccc; background: #f9f9f9; min-height: 100px; }
+    .robot { margin: 5px 0; }
+  </style>
+</head>
+<body>
+  <h2>Prototype Pattern Demo 🤖</h2>
+  <p><b>Prototype Pattern:</b> Create new objects by cloning an existing one instead of building from scratch.</p>
+
+  <button onclick="createPrototype()">Create Base Robot</button>
+  <button onclick="clonePrototype()">Clone Robot</button>
+
+  <div id="output"></div>
+
+  <script>
+    // --- Prototype Class ---
+    class Robot {
+      constructor(name, type, weapon) {
+        this.name = name;
+        this.type = type;
+        this.weapon = weapon;
+      }
+
+      clone() {
+        // Return a shallow copy of the object
+        return new Robot(this.name, this.type, this.weapon);
+      }
+
+      show() {
+        return `<div class="robot">🤖 ${this.name} | Type: ${this.type} | Weapon: ${this.weapon}</div>`;
+      }
+    }
+
+    // --- Client Code ---
+    let baseRobot = null;
+    let robots = [];
+
+    function createPrototype() {
+      baseRobot = new Robot("Robo-1", "Defender", "Shield");
+      robots.push(baseRobot);
+      render();
+    }
+
+    function clonePrototype() {
+      if (!baseRobot) {
+        alert("First create a base robot prototype!");
+        return;
+      }
+      // Clone and modify slightly
+      let clone = baseRobot.clone();
+      clone.name = "Clone-" + (robots.length);
+      clone.weapon = (Math.random() > 0.5) ? "Laser" : "Sword";
+      robots.push(clone);
+      render();
+    }
+
+    function render() {
+      document.getElementById("output").innerHTML =
+        "<b>Robots Created:</b><br>" + robots.map(r => r.show()).join("");
+    }
+  </script>
+</body>
+</html>
